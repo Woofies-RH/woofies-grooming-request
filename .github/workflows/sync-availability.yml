@@ -1,0 +1,35 @@
+name: Sync grooming availability
+
+on:
+  schedule:
+    - cron: '17 10 * * *'   # every day ~5:17 AM Eastern
+    - cron: '17 17 * * *'   # and ~12:17 PM Eastern
+  workflow_dispatch:        # "Run workflow" button for an on-demand refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-availability
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build availability.json from Precise
+        env:
+          PRECISE_SCHEDULE_FEED: ${{ secrets.PRECISE_SCHEDULE_FEED }}
+          PRECISE_TIMEOFF_FEED: ${{ secrets.PRECISE_TIMEOFF_FEED }}
+        run: node scripts/sync.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "availability-bot"
+          git config user.email "availability-bot@users.noreply.github.com"
+          git add site/availability.json
+          git diff --cached --quiet || git commit -m "Update grooming availability"
+          git push

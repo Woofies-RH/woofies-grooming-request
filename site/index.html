@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a grooming appointment | Woofie's of Rochester Hills</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Raleway:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F9FC;--card:#fff;--ink:#404040;--navy:#021D49;--teal:#00A1B3;--tealtx:#00788a;--line:#dbe7ef;--soft:#e6f6f8;--gold:#f2b705}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif}
+h1,h2,h3{font-family:Raleway,system-ui,sans-serif;color:var(--navy);line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:880px;margin:0 auto;padding-inline:max(4vw,16px)}
+a{color:var(--tealtx)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.top img{height:50px;width:auto;display:block}
+.top a.ph{color:#fff;text-decoration:none;font-weight:700;border:2px solid var(--teal);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.hero{background:var(--navy);color:#dbe7f3;padding:14px 0 40px;border-top:1px solid #0d3266}
+.hero h1{color:#fff;font-size:clamp(28px,5vw,42px);font-weight:800}
+.hero p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.req{margin:-22px 0 0;position:relative;background:#fff8e1;border:2px solid var(--gold);border-radius:14px;padding:14px 18px;display:flex;gap:12px;box-shadow:0 8px 24px rgb(2 29 73/.12)}
+.req p{margin:0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}
+.step h2{font-size:22px;display:flex;gap:10px;align-items:center}
+.step h2 .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:16px}
+.step .sub{margin:6px 0 14px;font-size:15px}
+.step.off{opacity:.5;pointer-events:none}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px;color:var(--navy)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
+textarea{height:auto;min-height:84px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgb(0 161 179/.25)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.msg{margin:10px 0 0;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.msg.warn{background:#fff3e0}
+.pet{border:1px solid var(--line);border-radius:12px;padding:6px 14px 14px;margin-top:12px;position:relative}
+.pet .rm{position:absolute;right:8px;top:8px;border:0;background:none;color:var(--tealtx);cursor:pointer;font-weight:700;min-height:36px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.add{margin-top:12px;height:44px;border:2px dashed var(--teal);background:none;border-radius:999px;padding:0 18px;color:var(--tealtx);font-weight:700;cursor:pointer}
+.dur{margin-top:12px;font-weight:700;color:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:0 0 12px;align-items:center}
+.legend label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.legend input{width:20px;height:20px;accent-color:#00A1B3}
+.days{display:grid;gap:10px}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.day.best{border-color:var(--gold);background:#fffdf4}
+.day .dt b{display:block;color:var(--navy);font-family:Raleway,sans-serif;font-size:17px}
+.day .dt span{font-size:13px}
+.star{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 8px;margin-top:3px}
+.wins{display:flex;gap:8px;flex-wrap:wrap}
+.win{min-height:48px;padding:4px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;text-align:left;line-height:1.2;color:var(--ink)}
+.win small{display:block;font-size:12px;opacity:.8}
+.win[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.win:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+@media(max-width:600px){.day{grid-template-columns:1fr}}
+.more{margin-top:12px}
+.picks{position:sticky;bottom:0;z-index:4;background:var(--navy);color:#fff;border-radius:14px 14px 0 0;padding:12px 18px;margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgb(2 29 73/.2)}
+.picks .l{flex:1;font-size:15px}
+.picks b{color:#fff}
+.chip{display:inline-flex;gap:6px;align-items:center;background:rgb(255 255 255/.12);border-radius:999px;padding:4px 6px 4px 12px;margin:3px 4px 3px 0;font-size:14px}
+.chip button{border:0;background:rgb(255 255 255/.2);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer}
+.ack{display:flex;gap:12px;align-items:flex-start;background:#fff8e1;border:2px solid var(--gold);border-radius:12px;padding:14px;cursor:pointer;margin-top:16px}
+.ack input{width:24px;height:24px;flex:none;margin:0;accent-color:#00A1B3}
+.go{margin-top:16px;width:100%;height:56px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.done{text-align:center;padding:34px 22px}
+.done h2{font-size:28px;margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+footer{font-size:14px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="https://www.woofies.com/rochester-hills/"><img alt="Woofie's of Rochester Hills" src="https://www.woofies.com/images/brand/logo-light.png"></a>
+<a class="ph" href="tel:+12486005136">Call (248) 600-5136</a>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>Request a mobile grooming appointment 🐾</h1>
+<p>Tell us about your pet, then pick a few times that work for you. We'll review your request and get back to you to confirm.</p>
+</div></section>
+
+<main class="wrap" id="app">
+<div class="req" role="note"><span aria-hidden="true" style="font-size:22px">📋</span>
+<p><b>This is a request, not a booked appointment.</b> Your time isn't reserved until we confirm it by phone, text or email, usually within one business day.</p></div>
+
+<form name="grooming-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
+<input type="hidden" name="form-name" value="grooming-request">
+<p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+<input type="hidden" name="pets">
+<input type="hidden" name="estimated-time">
+<input type="hidden" name="preferred-times">
+<input type="hidden" name="route-fit">
+<input type="hidden" name="availability-as-of">
+
+<section class="step" id="s1">
+<h2><span class="n">1</span>Where are we headed?</h2>
+<p class="sub">We come to you. Your zip code helps us suggest times when our van is already in your neighborhood.</p>
+<div class="row2">
+<div><label class="f" for="zip">Zip code</label><input type="text" id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></div>
+</div>
+<div id="zipmsg" class="msg" hidden></div>
+</section>
+
+<section class="step off" id="s2">
+<h2><span class="n">2</span>Your pet(s)</h2>
+<p class="sub">Grooming time depends on breed and service, so we only show times that fit.</p>
+<div id="pets"></div>
+<button type="button" class="add" id="addpet">+ Add another pet</button>
+<p class="dur" id="dur" aria-live="polite"></p>
+</section>
+
+<section class="step off" id="s3">
+<h2><span class="n">3</span>Pick your preferred times</h2>
+<p class="sub">Choose <b>up to 3</b> options, in any order. More choices help us find a fit faster.</p>
+<div class="legend"><span class="star">⭐ Best availability</span><span>We're already nearby that day</span>
+<label><input type="checkbox" id="onlybest"> Only show ⭐ days</label></div>
+<div class="days" id="days"></div>
+<button type="button" class="add more" id="more" hidden>Show more dates</button>
+<p class="sub" id="asof" style="margin-top:12px"></p>
+</section>
+
+<section class="step off" id="s4">
+<h2><span class="n">4</span>Your contact info</h2>
+<div class="row2">
+<div><label class="f" for="nm">Your name</label><input type="text" id="nm" name="name" autocomplete="name" required></div>
+<div><label class="f" for="ph">Mobile phone</label><input type="tel" id="ph" name="phone" autocomplete="tel" required></div>
+</div>
+<div class="row2">
+<div><label class="f" for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" required></div>
+<div><label class="f" for="cp">Best way to reach you</label><select id="cp" name="contact-preference"><option>Text</option><option>Phone call</option><option>Email</option></select></div>
+</div>
+<label class="f" for="ad">Street address for the van</label><input type="text" id="ad" name="address" autocomplete="street-address" required>
+<label class="f" for="nt">Anything we should know? <span style="font-weight:400">(optional)</span></label>
+<textarea id="nt" name="notes" placeholder="Matting, anxiety, add-ons like deshedding or nail grinding, gate codes…"></textarea>
+<label class="ack"><input type="checkbox" id="ok" name="understands-request" value="Yes" required><span>I understand this is a <b>request</b>, not a confirmed appointment. Woofie's will contact me to confirm a time.</span></label>
+<button class="go" id="go" type="submit" disabled>Send my request</button>
+<p class="msg warn" id="err" hidden></p>
+</section>
+</form>
+
+<section class="picks" id="picks" hidden aria-live="polite"><div class="l" id="pickl"></div></section>
+<footer><p>Woofie's® of Rochester Hills · Mobile pet grooming in Rochester Hills, Rochester, Auburn Hills, Shelby Township, Utica and nearby. Times shown are estimates and are confirmed by our team. Questions? Call or text (248) 600-5136.</p></footer>
+</main>
+
+<script>
+{
+const DUR={"Akita":{"B":60,"F":120},"Airedale":{"B":60,"F":120},"Alaskan Malamute":{"B":60,"F":120},"American Bulldog":{"B":60,"F":null},"American Eskimo":{"B":60,"F":120},"Afghan":{"B":60,"F":120},"Affenpincher":{"B":60,"F":60},"American Staffordshire (Pit)":{"B":60,"F":null},"American Water Spaniel":{"B":60,"F":120},"American/English Foxhound":{"B":60,"F":null},"Anatolian Shepherd":{"B":60,"F":null},"Aussiepoo":{"B":60,"F":120},"Australian Cattle Dog":{"B":60,"F":90},"Australian Shepherd":{"B":60,"F":120},"Australian Terrier":{"B":60,"F":90},"Basenji":{"B":60,"F":null},"Bassett Hound":{"B":60,"F":null},"Beagle":{"B":60,"F":null},"Bearded Collie":{"B":60,"F":120},"Bedlington":{"B":60,"F":90},"Belgian Malinois":{"B":60,"F":150},"Belgian Sheepdog":{"B":60,"F":120},"Belgian Tervuren":{"B":60,"F":120},"Bernedoodle over 40 lbs":{"B":60,"F":150},"Bernedoodle under 40 lbs":{"B":60,"F":120},"Bernese Mountain Dog":{"B":60,"F":150},"Bichon":{"B":60,"F":90},"Blood Hound":{"B":60,"F":null},"Border Collie":{"B":60,"F":90},"Border Terrier":{"B":60,"F":60},"Borzoi":{"B":60,"F":120},"Boston Terrier":{"B":60,"F":null},"Bouvier des Flandres":{"B":60,"F":120},"Boxer":{"B":60,"F":null},"Briard":{"B":60,"F":120},"Brittany Spaniel":{"B":60,"F":120},"Brussels Griffon":{"B":60,"F":60},"Bull Terrier":{"B":60,"F":null},"Bullmastiff":{"B":60,"F":null},"Cairn Terrier":{"B":60,"F":60},"Canaan Dog":{"B":60,"F":60},"Cardigan Welsh Corgi (w/ tail)":{"B":60,"F":60},"Cavachon":{"B":60,"F":90},"Cavalier King Charles Spaniel":{"B":60,"F":90},"Cavapoo":{"B":60,"F":90},"Chesapeake Bay Retriever":{"B":60,"F":120},"Chihuahua- Long Hair":{"B":60,"F":60},"Chihuahua- Short Hair":{"B":60,"F":null},"Chinese Crested":{"B":60,"F":60},"Chinese Crested- Powder-Puff":{"B":60,"F":60},"Chinese Shar-Pei":{"B":60,"F":null},"Chow Chow":{"B":60,"F":120},"Clumber Spaniel":{"B":60,"F":120},"Cockapoo over 25 pounds":{"B":60,"F":90},"Cockapoo under 25 pounds":{"B":60,"F":90},"Cocker Spaniel":{"B":60,"F":90},"Collie- Rough":{"B":60,"F":120},"Collie- Smooth":{"B":60,"F":90},"Coon Hound":{"B":60,"F":null},"Coton de Tulear":{"B":60,"F":90},"Curly Coated Retriever":{"B":60,"F":120},"Dachshund, Long Haired":{"B":60,"F":60},"Dachshund, Smooth":{"B":60,"F":null},"Dachshund, Wire-haired":{"B":60,"F":60},"Dalmation":{"B":60,"F":null},"Dandie Dinmont":{"B":60,"F":60},"Doberman":{"B":60,"F":null},"English Bulldog":{"B":60,"F":null},"English Setter":{"B":60,"F":120},"English Springer Spaniel":{"B":60,"F":120},"English Toy Spaniel":{"B":60,"F":60},"Finnish Spitz":{"B":60,"F":120},"Flat Coated Retriever":{"B":60,"F":120},"Fox- Smooth":{"B":60,"F":null},"Fox- Wire":{"B":60,"F":60},"French Bulldog":{"B":60,"F":null},"German Shepherd":{"B":60,"F":120},"German Short Haired Pointer":{"B":60,"F":null},"German Wirehaired Pointer":{"B":60,"F":120},"Giant Schnauzer":{"B":60,"F":120},"Golden Retriever":{"B":60,"F":120},"Goldendoodle over 40 lbs":{"B":60,"F":120},"Goldendoodle under 40 lbs":{"B":60,"F":120},"Gordon Setter":{"B":60,"F":120},"Great Dane":{"B":60,"F":null},"Great Pyrenees":{"B":60,"F":120},"Greater Swiss Mountain Dog":{"B":60,"F":null},"Greyhound":{"B":60,"F":null},"Harrier":{"B":60,"F":null},"Havanese":{"B":60,"F":60},"Husky":{"B":60,"F":120},"Ibizan":{"B":60,"F":null},"Irish Setter":{"B":60,"F":120},"Irish Terrier":{"B":60,"F":60},"Irish Water Spaniel":{"B":60,"F":120},"Irish Wolfhound":{"B":60,"F":120},"Italian Greyhound":{"B":60,"F":null},"Japanese Chin":{"B":60,"F":60},"Keeshond":{"B":60,"F":120},"Kerry Blue":{"B":60,"F":120},"Kuvasz":{"B":60,"F":120},"Lab":{"B":60,"F":120},"Labradoodle over 40 lbs":{"B":60,"F":90},"Labradoodle under 40 lbs":{"B":60,"F":120},"Lakeland":{"B":60,"F":90},"Leonberger":{"B":60,"F":150},"Lhasa Apso":{"B":60,"F":60},"Lowchen":{"B":60,"F":60},"Maltese":{"B":60,"F":60},"Maltipoo":{"B":60,"F":90},"Manchester Terrier":{"B":60,"F":null},"Manchester- Standard":{"B":60,"F":null},"Mastiff":{"B":60,"F":null},"Miniature Bull Terrier":{"B":60,"F":null},"Miniature Pinscher (Min Pin)":{"B":60,"F":null},"Miniature Schnauzer":{"B":60,"F":60},"Morkie":{"B":60,"F":60},"Newfoundland":{"B":60,"F":150},"Norfolk":{"B":60,"F":60},"Norwegian Elkhound":{"B":60,"F":120},"Norwich":{"B":60,"F":60},"Old English Sheepdog":{"B":60,"F":120},"Otterhound":{"B":60,"F":120},"Papillion":{"B":60,"F":60},"Parsons (Jack) Russell- Short":{"B":60,"F":null},"Parsons (Jack) Russell- Wire":{"B":60,"F":60},"PBGV Petit Basset Griffon Vendeen":{"B":60,"F":120},"Peekapoo":{"B":60,"F":90},"Pekingese":{"B":60,"F":60},"Pembroke Welsh Corgi":{"B":60,"F":60},"Pharaoh":{"B":60,"F":null},"Pointer":{"B":60,"F":null},"Pomeranian":{"B":60,"F":60},"Pomsky":{"B":60,"F":90},"Poodle- Miniature":{"B":60,"F":90},"Poodle- Toy":{"B":60,"F":90},"Portuguese Water Dog":{"B":60,"F":120},"Pug":{"B":60,"F":60},"Puggle":{"B":60,"F":null},"Rhodesian Ridgeback":{"B":60,"F":null},"Rottweiler":{"B":60,"F":null},"Saluki":{"B":60,"F":null},"Samoyed":{"B":60,"F":120},"Schipperke":{"B":60,"F":60},"Scottish Deerhound":{"B":60,"F":120},"Scottish Terrier":{"B":60,"F":60},"Sealyham":{"B":60,"F":60},"Sheepadoodle over 40lbs":{"B":60,"F":150},"Sheepadoodle under 40lbs":{"B":60,"F":120},"Shetland Sheepdog (Sheltie)":{"B":60,"F":90},"Shiba Inu":{"B":60,"F":60},"Shichon":{"B":60,"F":90},"Shih Tzu":{"B":60,"F":60},"Shihpoo":{"B":60,"F":90},"Silky Terrier":{"B":60,"F":60},"Skye Terrier":{"B":60,"F":60},"Spinone Italiano":{"B":60,"F":120},"St Bernard":{"B":60,"F":120},"Standard Poodle over 40 lbs":{"B":60,"F":120},"Standard Poodle under 40lbs":{"B":60,"F":120},"Standard Schnauzer":{"B":60,"F":120},"Sussex Spaniel":{"B":60,"F":120},"Tibetan Spaniel":{"B":60,"F":60},"Tibetan Terrier":{"B":60,"F":90},"Vizsla":{"B":60,"F":null},"Weimaraner":{"B":60,"F":null},"Welsh Springer Spaniel":{"B":60,"F":120},"Welsh Terrier":{"B":60,"F":60},"West Highland White (Westie)":{"B":60,"F":60},"Wheaten (Soft Coated)":{"B":60,"F":90},"Whippet":{"B":60,"F":null},"Wirehaired Pointing Griffon":{"B":60,"F":60},"Yorkie-shon":{"B":60,"F":90},"Yorkiepoo":{"B":60,"F":90},"Yorkshire Terrier":{"B":60,"F":60},"Cat":{"B":60,"F":150}};
+const ZIPS={"48001":[42.637,-82.587],"48002":[42.939,-82.92],"48003":[42.926,-83.036],"48004":[42.824,-82.665],"48005":[42.841,-82.89],"48007":[42.606,-83.298],"48009":[42.544,-83.213],"48012":[42.547,-83.211],"48014":[43.026,-82.93],"48015":[42.479,-83.025],"48017":[42.536,-83.15],"48021":[42.466,-82.946],"48022":[42.987,-82.785],"48023":[42.702,-82.669],"48025":[42.522,-83.252],"48026":[42.542,-82.947],"48030":[42.461,-83.098],"48033":[42.472,-83.294],"48034":[42.497,-83.291],"48035":[42.551,-82.917],"48036":[42.594,-82.913],"48037":[42.568,-83.15],"48038":[42.621,-82.961],"48041":[42.941,-82.805],"48042":[42.673,-82.916],"48043":[42.598,-82.882],"48044":[42.644,-82.898],"48045":[42.588,-82.822],"48046":[42.597,-82.878],"48047":[42.673,-82.775],"48048":[42.744,-82.804],"48050":[42.786,-82.798],"48051":[42.694,-82.821],"48062":[42.839,-82.8],"48064":[42.767,-82.673],"48065":[42.84,-83.039],"48066":[42.503,-82.939],"48067":[42.491,-83.137],"48068":[42.489,-83.145],"48069":[42.471,-83.144],"48070":[42.483,-83.175],"48071":[42.502,-83.103],"48072":[42.503,-83.189],"48073":[42.519,-83.157],"48075":[42.464,-83.225],"48076":[42.498,-83.206],"48080":[42.471,-82.902],"48081":[42.494,-82.899],"48082":[42.527,-82.884],"48083":[42.56,-83.114],"48084":[42.563,-83.18],"48085":[42.601,-83.12],"48086":[42.473,-83.222],"48088":[42.516,-82.983],"48089":[42.468,-82.997],"48090":[42.477,-83.028],"48091":[42.467,-83.059],"48092":[42.513,-83.064],"48093":[42.515,-82.997],"48094":[42.726,-83.027],"48095":[42.768,-83.04],"48096":[42.754,-82.916],"48098":[42.599,-83.179],"48099":[42.588,-83.174],"48101":[42.252,-83.212],"48120":[42.322,-83.176],"48121":[42.24,-83.151],"48122":[42.281,-83.183],"48123":[42.24,-83.151],"48124":[42.294,-83.254],"48125":[42.277,-83.261],"48126":[42.335,-83.18],"48127":[42.335,-83.286],"48128":[42.32,-83.27],"48135":[42.324,-83.34],"48136":[42.24,-83.151],"48141":[42.294,-83.315],"48146":[42.242,-83.181],"48150":[42.361,-83.365],"48151":[42.368,-83.353],"48152":[42.426,-83.364],"48153":[42.368,-83.353],"48154":[42.396,-83.377],"48165":[42.508,-83.634],"48167":[42.426,-83.479],"48168":[42.409,-83.498],"48170":[42.369,-83.48],"48175":[42.406,-83.578],"48178":[42.457,-83.659],"48184":[42.277,-83.376],"48185":[42.336,-83.385],"48186":[42.289,-83.369],"48187":[42.332,-83.469],"48201":[42.347,-83.06],"48202":[42.377,-83.08],"48203":[42.421,-83.101],"48204":[42.366,-83.142],"48205":[42.431,-82.981],"48206":[42.375,-83.109],"48207":[42.352,-83.027],"48208":[42.349,-83.093],"48209":[42.31,-83.115],"48210":[42.338,-83.13],"48211":[42.381,-83.041],"48212":[42.408,-83.058],"48213":[42.398,-82.993],"48214":[42.367,-82.994],"48215":[42.377,-82.951],"48216":[42.328,-83.083],"48217":[42.272,-83.154],"48218":[42.269,-83.136],"48219":[42.426,-83.249],"48220":[42.459,-83.136],"48221":[42.426,-83.15],"48222":[42.24,-83.151],"48223":[42.395,-83.245],"48224":[42.41,-82.944],"48225":[42.438,-82.929],"48226":[42.333,-83.048],"48227":[42.388,-83.194],"48228":[42.355,-83.217],"48229":[42.252,-83.149],"48230":[42.385,-82.924],"48231":[42.331,-83.046],"48232":[42.331,-83.046],"48233":[42.24,-83.151],"48234":[42.434,-83.043],"48235":[42.426,-83.195],"48236":[42.427,-82.9],"48237":[42.466,-83.184],"48238":[42.396,-83.141],"48239":[42.376,-83.289],"48240":[42.426,-83.302],"48243":[42.331,-83.046],"48244":[42.24,-83.151],"48255":[42.331,-83.046],"48260":[42.24,-83.151],"48264":[42.331,-83.046],"48265":[42.24,-83.151],"48266":[42.24,-83.151],"48267":[42.331,-83.046],"48268":[42.331,-83.046],"48269":[42.331,-83.046],"48272":[42.331,-83.046],"48275":[42.331,-83.046],"48277":[42.24,-83.151],"48278":[42.24,-83.151],"48279":[42.331,-83.046],"48288":[42.24,-83.151],"48301":[42.544,-83.279],"48302":[42.585,-83.282],"48303":[42.584,-83.246],"48304":[42.587,-83.236],"48306":[42.726,-83.157],"48307":[42.659,-83.123],"48308":[42.681,-83.134],"48309":[42.663,-83.184],"48310":[42.565,-83.07],"48311":[42.58,-83.03],"48312":[42.559,-83.003],"48313":[42.6,-83],"48314":[42.612,-83.034],"48315":[42.671,-82.999],"48316":[42.688,-83.055],"48317":[42.641,-83.05],"48318":[42.626,-83.034],"48320":[42.611,-83.336],"48321":[42.66,-83.386],"48322":[42.542,-83.379],"48323":[42.568,-83.38],"48324":[42.596,-83.382],"48325":[42.66,-83.386],"48326":[42.658,-83.237],"48327":[42.644,-83.408],"48328":[42.643,-83.355],"48329":[42.688,-83.388],"48330":[42.675,-83.364],"48331":[42.505,-83.407],"48332":[42.465,-83.376],"48333":[42.465,-83.376],"48334":[42.507,-83.348],"48335":[42.462,-83.405],"48336":[42.466,-83.364],"48340":[42.668,-83.289],"48341":[42.629,-83.304],"48342":[42.644,-83.279],"48343":[42.639,-83.291],"48346":[42.724,-83.423],"48347":[42.66,-83.386],"48348":[42.761,-83.404],"48350":[42.75,-83.536],"48353":[42.636,-83.715],"48356":[42.669,-83.59],"48357":[42.66,-83.637],"48359":[42.723,-83.277],"48360":[42.743,-83.272],"48361":[42.785,-83.24],"48362":[42.776,-83.275],"48363":[42.773,-83.171],"48366":[42.821,-83.15],"48367":[42.844,-83.141],"48370":[42.827,-83.201],"48371":[42.822,-83.283],"48374":[42.474,-83.522],"48375":[42.46,-83.458],"48376":[42.471,-83.475],"48377":[42.499,-83.477],"48380":[42.602,-83.651],"48381":[42.576,-83.592],"48382":[42.583,-83.501],"48383":[42.658,-83.54],"48386":[42.641,-83.474],"48387":[42.615,-83.447],"48390":[42.558,-83.477],"48391":[42.538,-83.481],"48393":[42.534,-83.528],"48397":[42.492,-83.04],"48411":[42.94,-83.537],"48412":[43.055,-83.167],"48428":[42.938,-83.15],"48438":[42.915,-83.484],"48440":[42.955,-83.403],"48442":[42.791,-83.613],"48444":[43.042,-83.071],"48446":[43.058,-83.333],"48455":[42.941,-83.289],"48462":[42.841,-83.429],"48480":[42.918,-83.617]};
+const HOME=[42.6584,-83.1499];
+const CFG={maxPicks:3,nearMiles:4,serviceMiles:20,firstShow:14,
+ windows:[['Morning','8–10:30am',8*60,10*60+30],['Midday','11am–1pm',11*60,13*60],['Afternoon','1:30–4pm',13*60+30,16*60]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mi=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7917.6*Math.asin(Math.sqrt(x))};
+let AV=null,zip=null,zpt=null,picks=[],showAll=false;
+const SV={B:'Luxury Bath',F:'Full Groom'};
+const BREEDS=Object.keys(DUR).sort((a,b)=>a.localeCompare(b));
+const MIX='Mixed breed / not listed';
+const SIZE={'Small (under 20 lbs)':{B:60,F:60},'Medium (20–50 lbs)':{B:60,F:90},'Large (50–80 lbs)':{B:60,F:120},'Extra large (80+ lbs)':{B:60,F:150}};
+const pets=[];
+function petDur(p){if(!p.breed)return 0;if(p.breed===MIX)return p.size?SIZE[p.size][p.svc]:0;const d=DUR[p.breed];return (d&&d[p.svc])||(p.svc==='F'?120:60)}
+function totalDur(){return pets.reduce((s,p)=>s+petDur(p),0)}
+function ready(){return pets.length&&pets.every(p=>p.breed&&(p.breed!==MIX||p.size)&&(p.breed===MIX||DUR[p.breed]?.[p.svc]!==null))}
+function fmtDur(m){const h=Math.floor(m/60),r=m%60;return (h?h+' hr':'')+(h&&r?' ':'')+(r?r+' min':'')}
+function renderPets(){
+ $('pets').innerHTML=pets.map((p,i)=>{const d=DUR[p.breed];const has=s=>p.breed===MIX||!d||d[s]!==null;
+ return `<div class="pet"><label class="f">Pet ${i+1} name <span style="font-weight:400">(optional)</span><input type="text" data-i="${i}" data-k="name" value="${esc(p.name)}" style="margin-top:4px"></label>
+ ${pets.length>1?`<button type="button" class="rm" data-rm="${i}">Remove</button>`:''}
+ <label class="f">Breed<input type="text" list="bl" data-i="${i}" data-k="breed" value="${esc(p.breed)}" placeholder="Start typing, like Goldendoodle" style="margin-top:4px" autocomplete="off"></label>
+ ${p.breed===MIX?`<label class="f">Size<select data-i="${i}" data-k="size" style="margin-top:4px"><option value="">Choose a size</option>${Object.keys(SIZE).map(s=>`<option ${p.size===s?'selected':''}>${s}</option>`).join('')}</select></label>`:''}
+ <label class="f">Service</label><div class="seg">${['F','B'].map(s=>`<button type="button" data-i="${i}" data-svc="${s}" aria-pressed="${p.svc===s}" ${has(s)?'':'disabled'}>${SV[s]}</button>`).join('')}</div></div>`}).join('')+
+ `<datalist id="bl">${[MIX,...BREEDS].map(b=>`<option value="${esc(b)}">`).join('')}</datalist>`;
+ updDur();
+}
+function updDur(){const t=totalDur();$('dur').textContent=ready()?`Estimated grooming time: ${fmtDur(t)}`:'';gate();renderDays()}
+$('pets').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;const k=el.dataset.k;
+ if(k==='breed'){const v=el.value.trim();const m=[MIX,...BREEDS].find(b=>b.toLowerCase()===v.toLowerCase());pets[i].breed=m||'';
+  if(m){const d=DUR[m];if(d&&d[pets[i].svc]===null)pets[i].svc=d.F!==null?'F':'B';renderPets();const n=$('pets').querySelectorAll('[data-k=breed]')[i];n.focus();n.setSelectionRange(n.value.length,n.value.length)}else updDur()}
+ else if(k==='size'){pets[i].size=el.value;updDur()} else pets[i][k]=el.value});
+$('pets').addEventListener('change',e=>{if(e.target.dataset.k==='size'){pets[e.target.dataset.i].size=e.target.value;updDur()}});
+$('pets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.svc){pets[b.dataset.i].svc=b.dataset.svc;renderPets()}else if(b.dataset.rm){pets.splice(+b.dataset.rm,1);renderPets()}});
+$('addpet').addEventListener('click',()=>{if(pets.length<3){pets.push({name:'',breed:'',svc:'F',size:''});renderPets()}$('addpet').hidden=pets.length>=3});
+pets.push({name:'',breed:'',svc:'F',size:''});renderPets();
+
+$('zip').addEventListener('input',()=>{const v=$('zip').value.replace(/\D/g,'').slice(0,5);$('zip').value=v;const m=$('zipmsg');
+ if(v.length<5){zip=null;zpt=null;m.hidden=true;gate();renderDays();return}
+ zip=v;zpt=ZIPS[v]||null;m.hidden=false;m.className='msg';
+ if(!zpt){m.className='msg warn';m.textContent="We don't recognize that zip as part of our usual area. You can still send a request and we'll let you know if we can make the trip."}
+ else{const d=mi(HOME,zpt);if(d>CFG.serviceMiles){m.className='msg warn';m.textContent="You're a bit outside our usual area. Send a request and we'll check whether we can make the trip."}else m.textContent='Great, you\'re in our service area! 🐶'}
+ gate();renderDays()});
+
+function gate(){const z=!!zip,p=z&&ready(),t=p&&picks.length>0;
+ $('s2').classList.toggle('off',!z);$('s3').classList.toggle('off',!p);$('s4').classList.toggle('off',!t);
+ $('go').disabled=!(t&&$('ok').checked)}
+$('ok').addEventListener('change',gate);
+
+function fits(day,dur){const i=AV.durs.findIndex(x=>x>=dur);const row=day.f[i<0?AV.durs.length-1:i];return CFG.windows.map((_,k)=>row[k]==='1')}
+function nearMiles(day){if(!zpt||!day.zips.length)return null;let best=1e9;for(const z of day.zips){const p=ZIPS[z];if(p)best=Math.min(best,mi(zpt,p))}return best===1e9?null:best}
+const DF=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'});
+const fmtDay=d=>DF.format(new Date(d+'T12:00:00Z'));
+function renderDays(){
+ if(!AV){$('days').innerHTML='<p>Loading available times…</p>';return}
+ if(!zip||!ready()){$('days').innerHTML='';$('more').hidden=true;return}
+ const dur=totalDur(),only=$('onlybest').checked;
+ let list=AV.days.map(d=>{const f=fits(d,dur),n=nearMiles(d);return {d,f,best:n!==null&&n<=CFG.nearMiles}}).filter(x=>x.f.some(Boolean));
+ if(only)list=list.filter(x=>x.best);
+ const shown=showAll?list:list.slice(0,CFG.firstShow);
+ $('more').hidden=showAll||list.length<=CFG.firstShow;
+ $('days').innerHTML=shown.length?shown.map(({d,f,best})=>`<div class="day${best?' best':''}"><div class="dt"><b>${fmtDay(d.d)}</b>${best?'<span class="star">⭐ Best availability</span>':''}</div><div class="wins">${CFG.windows.map(([n,l],i)=>{const key=d.d+'|'+n,on=picks.some(p=>p.key===key);return `<button type="button" class="win" data-key="${key}" data-best="${best?1:0}" aria-pressed="${on}" ${f[i]?'':'disabled aria-label="'+n+' unavailable"'}>${n}<small>${l}</small></button>`}).join('')}</div></div>`).join(''):
+ `<p>${only?'No ⭐ days right now. Uncheck “Only show ⭐ days” to see everything.':'No open times fit this grooming length in the next few weeks. Call or text (248) 600-5136 and we\'ll find a time.'}</p>`;
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.win');if(!b||b.disabled)return;const k=b.dataset.key,i=picks.findIndex(p=>p.key===k);
+ if(i>=0)picks.splice(i,1);else{if(picks.length>=CFG.maxPicks){flash();return}picks.push({key:k,best:b.dataset.best==='1'})}
+ renderPicks();renderDays();gate()});
+$('onlybest').addEventListener('change',renderDays);
+$('more').addEventListener('click',()=>{showAll=true;renderDays()});
+function pickLabel(p){const [d,n]=p.key.split('|');const w=CFG.windows.find(x=>x[0]===n);return `${fmtDay(d)} · ${n} (${w[1]})`}
+function renderPicks(){const el=$('picks');el.hidden=!picks.length;
+ $('pickl').innerHTML=`<b>Your preferred times (${picks.length}/${CFG.maxPicks}):</b><br>`+picks.map((p,i)=>`<span class="chip">${esc(pickLabel(p))}<button type="button" data-x="${i}" aria-label="Remove">×</button></span>`).join('')}
+$('picks').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;picks.splice(+b.dataset.x,1);renderPicks();renderDays();gate()});
+function flash(){const l=$('pickl');l.insertAdjacentHTML('beforeend','<br><span style="color:#ffd76a">You can choose up to 3. Remove one to pick another.</span>')}
+
+$('form').addEventListener('submit',async e=>{e.preventDefault();const f=$('form');if(!f.reportValidity())return;
+ f.elements['pets'].value=pets.map((p,i)=>`${p.name||'Pet '+(i+1)}: ${p.breed}${p.size?' ('+p.size+')':''}, ${SV[p.svc]} (~${fmtDur(petDur(p))})`).join('; ');
+ f.elements['estimated-time'].value=fmtDur(totalDur());
+ f.elements['preferred-times'].value=picks.map((p,i)=>`${i+1}. ${pickLabel(p)}${p.best?' ⭐':''}`).join('\n');
+ f.elements['route-fit'].value=picks.some(p=>p.best)?'Includes ⭐ days near existing appointments':'No ⭐ days chosen';
+ f.elements['availability-as-of'].value=AV?.generated||'';
+ $('go').disabled=true;$('go').textContent='Sending…';$('err').hidden=true;
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;
+  $('picks').hidden=true;$('app').innerHTML=`<section class="step done"><h2>Request received! 🐾</h2><p><b>This is not a confirmed appointment yet.</b> We'll review your preferred times and contact you by ${esc(f.elements['contact-preference'].value.toLowerCase())} to confirm, usually within one business day.</p><p>Your preferred times:<br>${picks.map(p=>esc(pickLabel(p))).join('<br>')}</p><p>Questions? Call or text <a href="tel:+12486005136">(248) 600-5136</a>.</p></section>`;scrollTo(0,0)}
+ catch(_){$('err').hidden=false;$('err').textContent="Sorry, your request didn't go through. Please try again, or call or text (248) 600-5136.";$('go').disabled=false;$('go').textContent='Send my request'}});
+
+fetch('availability.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{AV=j;const g=new Date(j.generated);$('asof').textContent=`Times updated ${g.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Every time is confirmed by our team.`;renderDays()})
+ .catch(()=>{$('days').innerHTML='<p>We couldn\'t load open times right now. Call or text (248) 600-5136 and we\'ll find a time for you.</p>'});
+}
+</script>
+</body>
+</html>
