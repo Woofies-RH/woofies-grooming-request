@@ -1,8 +1,8 @@
 # Woofie's of Rochester Hills: grooming request page
 
-- `site/`: what Netlify publishes (`index.html` and `availability.json`).
+- `site/`: what Netlify publishes. The live page loads `availability.json` straight from this public repository, so availability updates never trigger a Netlify deploy (each production deploy costs Netlify credits).
 - `scripts/sync.mjs`: reads Precise's private calendar feeds and writes `site/availability.json`.
-- `.github/workflows/sync-availability.yml`: runs the sync twice a day and commits the result. Netlify redeploys on each commit.
+- `.github/workflows/sync-availability.yml`: runs the sync hourly (about 6 AM to 8 PM Eastern) and commits with `[skip netlify]`. Netlify only redeploys when the page itself changes.
 
 **Secrets** (Settings → Secrets and variables → Actions):
 - `PRECISE_SCHEDULE_FEED`: the Master Schedule calendar feed URL from Precise

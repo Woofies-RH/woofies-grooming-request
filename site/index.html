@@ -294,7 +294,9 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();const f=$('form
   $('picks').hidden=true;$('app').innerHTML=`<section class="step done"><h2>Request received! 🐾</h2><p><b>This is not a confirmed appointment yet.</b> We'll review your preferred times and contact you by ${esc(f.elements['contact-preference'].value.toLowerCase())} to confirm, usually within one business day.</p><p>Estimated starting total: <b>${esc(fmtTotal())}</b> (your groomer confirms the final price)</p><p>Your preferred times:<br>${picks.map(p=>esc(pickLabel(p))).join('<br>')}</p><p>Questions? Call or text <a href="tel:+12486005136">(248) 600-5136</a>.</p></section>`;scrollTo(0,0)}
  catch(_){$('err').hidden=false;$('err').textContent="Sorry, your request didn't go through. Please try again, or call or text (248) 600-5136.";$('go').disabled=false;$('go').textContent='Send my request'}});
 
-fetch('availability.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{AV=j;const g=new Date(j.generated);$('asof').textContent=`Times updated ${g.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Every time is confirmed by our team.`;renderDays()})
+const AV_URLS=['https://raw.githubusercontent.com/Woofies-RH/woofies-grooming-request/main/site/availability.json?t='+Date.now(),'availability.json'];
+const loadAV=async()=>{for(const u of AV_URLS){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}}throw new Error('no availability')};
+loadAV().then(j=>{AV=j;const g=new Date(j.generated);$('asof').textContent=`Times updated ${g.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Every time is confirmed by our team.`;renderDays()})
  .catch(()=>{$('days').innerHTML='<p>We couldn\'t load open times right now. Call or text (248) 600-5136 and we\'ll find a time for you.</p>'});
 }
 </script>

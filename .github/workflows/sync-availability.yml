@@ -2,8 +2,9 @@ name: Sync grooming availability
 
 on:
   schedule:
-    - cron: '17 10 * * *'   # every day ~5:17 AM Eastern
-    - cron: '17 17 * * *'   # and ~12:17 PM Eastern
+    # Hourly from about 6 AM to 8 PM Eastern (GitHub cron runs in UTC; may start a few minutes late)
+    - cron: '7 11-23 * * *'
+    - cron: '7 0-1 * * *'
   workflow_dispatch:        # "Run workflow" button for an on-demand refresh
 
 permissions:
@@ -31,5 +32,5 @@ jobs:
           git config user.name "availability-bot"
           git config user.email "availability-bot@users.noreply.github.com"
           git add site/availability.json
-          git diff --cached --quiet || git commit -m "Update grooming availability"
+          git diff --cached --quiet || git commit -m "Update grooming availability [skip netlify]"
           git push
