@@ -6,8 +6,14 @@
 import { writeFileSync } from 'node:fs';
 
 await (async () => {
-  const SCHED = process.env.PRECISE_SCHEDULE_FEED;
-  const OFF = process.env.PRECISE_TIMEOFF_FEED;
+  // Accept the feed links however they were pasted (quotes, backticks, spaces, webcal://).
+  const cleanUrl = (v, name) => {
+    const m = String(v || '').match(/(?:https?|webcal):\/\/[^\s"'`<>]+/i);
+    if (!m) throw new Error(`Secret ${name} doesn't contain a web address. Paste the full https://… feed link.`);
+    return m[0].replace(/^webcal:/i, 'https:');
+  };
+  const SCHED = cleanUrl(process.env.PRECISE_SCHEDULE_FEED, 'PRECISE_SCHEDULE_FEED');
+  const OFF = cleanUrl(process.env.PRECISE_TIMEOFF_FEED, 'PRECISE_TIMEOFF_FEED');
   if (!SCHED || !OFF) throw new Error('Missing PRECISE_SCHEDULE_FEED / PRECISE_TIMEOFF_FEED secrets');
   const GROOMERS = ['Ajahnay', 'Dionna'];           // grooming staff whose time off blocks the van
   const FRIDAY_ANCHOR = '2026-12-04';               // a Friday we groom; every other Friday after it
