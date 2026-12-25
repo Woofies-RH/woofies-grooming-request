@@ -11,3 +11,5 @@
 **Refresh now:** Actions → "Sync grooming availability" → Run workflow.
 
 **Edit rules** (work days, holidays, hours, buffer, groomers): the constants at the top of `scripts/sync.mjs`.
+
+**Receipt email:** `netlify/functions/submission-created.mjs` emails each customer a "we got your request" summary. It needs two Netlify environment variables (Site configuration → Environment variables): `SMTP_USER` (the business mailbox, e.g. RochesterHills@woofies.com) and `SMTP_PASS` (an app password for that mailbox). Without them, the form still works and the email is simply skipped.

@@ -1,0 +1,8 @@
+{
+  "name": "woofies-grooming-request",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

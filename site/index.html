@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request a grooming appointment | Woofie's of Rochester Hills</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Request a mobile pet grooming appointment with Woofie's of Rochester Hills. Pick a few preferred times and we'll confirm.">
+<title>Mobile Dog Grooming in Rochester Hills, MI | Request an Appointment | Woofie's</title>
+<meta name="description" content="Mobile dog grooming that comes to your driveway in Rochester Hills, Rochester, Auburn Hills, Shelby Township and Utica. See starting prices by breed and request a time online with Woofie's mobile pet spa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a mobile grooming appointment | Woofie's of Rochester Hills">
+<meta property="og:description" content="Our mobile pet spa comes to you. See starting prices and pick a few times that work. 🐾">
+<meta property="og:image" content="https://www.woofies.com/images/brand/logo-dark.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Woofie's of Rochester Hills","description":"Mobile pet spa offering dog and cat grooming at your door: luxury baths and full grooms.","url":"https://www.woofies.com/rochester-hills/","telephone":"+1-248-600-5136","email":"RochesterHills@woofies.com","image":"https://www.woofies.com/images/brand/logo-dark.png","priceRange":"$$","areaServed":["Rochester Hills, MI","Rochester, MI","Auburn Hills, MI","Shelby Township, MI","Utica, MI","Oakland Township, MI","Troy, MI"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile Luxury Bath"},"priceSpecification":{"@type":"PriceSpecification","minPrice":89,"priceCurrency":"USD"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile Full Groom"},"priceSpecification":{"@type":"PriceSpecification","minPrice":110,"priceCurrency":"USD"}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Raleway:wght@600;800&display=swap" rel="stylesheet">
@@ -154,6 +159,9 @@ footer{font-size:14px;padding:10px 0 40px}
 <div id="pets"></div>
 <button type="button" class="add" id="addpet">+ Add another pet</button>
 <div class="dur" id="dur" aria-live="polite"></div>
+<label class="f" for="rp" style="margin-top:16px">How often would you like grooming?</label>
+<select id="rp" name="grooming-frequency"><option>Just this once for now</option><option>Every 4 weeks</option><option>Every 6 weeks</option><option>Every 8 weeks</option><option>Not sure yet, please recommend</option></select>
+<p class="sub" style="margin:6px 0 0;font-size:14px">Regular grooming keeps coats healthy and mat-free, and we can hold a recurring spot for you.</p>
 </section>
 
 <section class="step off" id="s3">
@@ -178,6 +186,8 @@ footer{font-size:14px;padding:10px 0 40px}
 <div><label class="f" for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" required></div>
 </div>
 <label class="f" for="cp">Best way to reach you</label><select id="cp" name="contact-preference"><option>Text</option><option>Phone call</option><option>Email</option></select>
+<label class="f" for="hh">How did you hear about us? <span style="font-weight:400">(optional)</span></label>
+<select id="hh" name="how-heard"><option value="">Choose one</option><option>Google search or Maps</option><option>Facebook</option><option>Instagram</option><option>Nextdoor</option><option>Friend, family or neighbor</option><option>Saw the mobile pet spa around town</option><option>Woofie's website</option><option>I already use Woofie's walks or pet sitting</option><option>Other</option></select>
 <label class="f" for="nt">Anything we should know? <span style="font-weight:400">(optional)</span></label>
 <textarea id="nt" name="notes" placeholder="For example: matting, anxiety or nervousness, or physical accommodations like a senior pet or mobility needs"></textarea>
 <label class="ack"><input type="checkbox" id="ok" name="understands-request" value="Yes" required><span>I understand this is a <b>request</b>, not a confirmed appointment. Woofie's will contact me to confirm a time.</span></label>
