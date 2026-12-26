@@ -254,7 +254,10 @@ $('pets').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset
 $('pets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.svc){pets[b.dataset.i].svc=b.dataset.svc;renderPets()}else if(b.dataset.rm){pets.splice(+b.dataset.rm,1);renderPets()}});
 $('addpet').addEventListener('click',()=>{if(pets.length<3){pets.push(newPet());renderPets()}$('addpet').hidden=pets.length>=3});
-pets.push(newPet());renderPets();
+pets.push(newPet());
+// Prefill from the pricing page link: ?breed=...&svc=F|B&extras=A|B
+try{const q=new URLSearchParams(location.search),br=q.get('breed');if(br){const m=[MIX,...BREEDS].find(b=>b.toLowerCase()===br.toLowerCase());if(m){const p=pets[0];p.breed=m;const sv=(q.get('svc')||'').toUpperCase();if(sv==='B'||sv==='F')p.svc=sv;if(DUR[m]&&DUR[m][p.svc]===null)p.svc=DUR[m].F!==null?'F':'B';p.adds=(q.get('extras')||'').split('|').filter(n=>AP.has(n));p.open=p.adds.length>0}}}catch(_){}
+renderPets();
 
 $('zip').addEventListener('input',()=>{const v=$('zip').value.replace(/\D/g,'').slice(0,5);$('zip').value=v;const m=$('zipmsg');
  if(v.length<5){zip=null;zpt=null;m.hidden=true;gate();renderDays();return}
