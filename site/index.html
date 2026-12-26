@@ -103,6 +103,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;bo
 .cust label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:48px;flex:1 1 220px}
 .cust label:has(input:checked){border-color:var(--teal);background:var(--soft)}
 .cust input{width:20px;height:20px;margin:0;accent-color:#00A1B3}
+.copy{display:flex;gap:10px;align-items:center;margin-top:12px;cursor:pointer;font-size:15px}
+.copy input{width:20px;height:20px;margin:0;accent-color:#00A1B3}
 .ack{display:flex;gap:12px;align-items:flex-start;background:#fff8e1;border:2px solid var(--gold);border-radius:12px;padding:14px;cursor:pointer;margin-top:16px}
 .ack input{width:24px;height:24px;flex:none;margin:0;accent-color:#00A1B3}
 .go{margin-top:16px;width:100%;height:56px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
@@ -185,7 +187,8 @@ footer{font-size:14px;padding:10px 0 80px}
 <div><label class="f" for="ph">Mobile phone</label><input type="tel" id="ph" name="phone" autocomplete="tel" required></div>
 <div><label class="f" for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" required></div>
 </div>
-<label class="f" for="cp">Best way to reach you</label><select id="cp" name="contact-preference"><option>Text</option><option>Phone call</option><option>Email</option></select>
+<label class="f" for="cp">How should we confirm your appointment?</label><select id="cp" name="contact-preference"><option>Text</option><option>Phone call</option><option>Email</option></select>
+<label class="copy"><input type="checkbox" name="email-copy" value="Yes" checked> Email me a copy of my request</label>
 <label class="f" for="hh">How did you hear about us? <span style="font-weight:400">(optional)</span></label>
 <select id="hh" name="how-heard"><option value="">Choose one</option><option>Google search or Maps</option><option>Facebook</option><option>Instagram</option><option>Nextdoor</option><option>Friend, family or neighbor</option><option>Saw the mobile pet spa around town</option><option>Woofie's website</option><option>I already use Woofie's walks or pet sitting</option><option>Other</option></select>
 <label class="f" for="nt">Anything we should know? <span style="font-weight:400">(optional)</span></label>
@@ -306,7 +309,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();const f=$('form
  f.elements['availability-as-of'].value=AV?.generated||'';
  $('go').disabled=true;$('go').textContent='Sending…';$('err').hidden=true;
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;
-  $('picks').hidden=true;$('app').innerHTML=`<section class="step done"><h2>Request received! 🐾</h2><p><b>This is not a confirmed appointment yet.</b> We'll review your preferred times and contact you by ${esc(f.elements['contact-preference'].value.toLowerCase())} to confirm, usually within one business day.</p><p>Estimated starting total: <b>${esc(fmtTotal())}</b> (your groomer confirms the final price)</p><p>Your preferred times:<br>${picks.map(p=>esc(pickLabel(p))).join('<br>')}</p><p>Questions? Call or text <a href="tel:+12486005136">(248) 600-5136</a>.</p></section>`;scrollTo(0,0)}
+  $('picks').hidden=true;$('app').innerHTML=`<section class="step done"><h2>Request received! 🐾</h2><p><b>This is not a confirmed appointment yet.</b> We'll review your preferred times and contact you by ${esc(f.elements['contact-preference'].value.toLowerCase())} to confirm, usually within one business day.${f.elements['email-copy'].checked?' A copy of your request is on its way to your inbox.':''}</p><p>Estimated starting total: <b>${esc(fmtTotal())}</b> (your groomer confirms the final price)</p><p>Your preferred times:<br>${picks.map(p=>esc(pickLabel(p))).join('<br>')}</p><p>Questions? Call or text <a href="tel:+12486005136">(248) 600-5136</a>.</p></section>`;scrollTo(0,0)}
  catch(_){$('err').hidden=false;$('err').textContent="Sorry, your request didn't go through. Please try again, or call or text (248) 600-5136.";$('go').disabled=false;$('go').textContent='Send my request'}});
 
 const AV_URLS=['https://raw.githubusercontent.com/Woofies-RH/woofies-grooming-request/main/site/availability.json?t='+Date.now(),'availability.json'];
