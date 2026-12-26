@@ -13,3 +13,5 @@
 **Edit rules** (work days, holidays, hours, buffer, groomers): the constants at the top of `scripts/sync.mjs`.
 
 **Receipt email:** `netlify/functions/submission-created.mjs` emails each customer a "we got your request" summary. It needs two Netlify environment variables (Site configuration → Environment variables): `SMTP_USER` (a Gmail address used to send), `SMTP_PASS` (a Gmail app password) and optionally `REPLY_TO` (RochesterHills@woofies.com, so replies land in Outlook). Without them, the form still works and the email is simply skipped.
+
+**Pricing page:** `site/prices/index.html` (served at /prices/). Breed prices are the `RAW` list inside it; add-ons are the `ADD` list. Ask Claude to update them.
