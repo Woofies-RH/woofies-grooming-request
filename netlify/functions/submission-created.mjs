@@ -2,9 +2,10 @@
 // grooming request form is submitted. Netlify runs this on every verified
 // (non-spam) form submission. Email goes out through the business mailbox
 // using the SMTP settings in Netlify's environment variables:
-//   SMTP_USER  e.g. RochesterHills@woofies.com
+//   SMTP_USER  the sending mailbox, e.g. a Gmail address for the business
 //   SMTP_PASS  an app password for that mailbox (never a normal password)
 //   SMTP_HOST  optional, defaults to smtp.gmail.com
+//   REPLY_TO   optional, where customer replies go (e.g. RochesterHills@woofies.com)
 import nodemailer from 'nodemailer';
 
 const BUSINESS = "Woofie's of Rochester Hills";
@@ -71,6 +72,6 @@ export default async (req) => {
 
   const transport = nodemailer.createTransport({ host: process.env.SMTP_HOST || 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
   const { subject, text, html } = buildEmail(d);
-  await transport.sendMail({ from: `"${BUSINESS}" <${user}>`, to, replyTo: user, subject, text, html });
+  await transport.sendMail({ from: `"${BUSINESS}" <${user}>`, to, replyTo: process.env.REPLY_TO || user, subject, text, html });
   return new Response('sent');
 };
